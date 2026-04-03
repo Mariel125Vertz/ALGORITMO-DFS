@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mariloks</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FCFBFC;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #C1476D;
+        }
+
+        label {
+            color: #BA7080;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #E5A8BA;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #E1477E;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #E1477E;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #C1476D;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #FCE4EC;
+            border-radius: 10px;
+            color: #C1476D;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ALGORITMO DFS</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <label>Estado inicial:</label>
+            <input type="text" name="inicial" placeholder="">
+
+            <label>Estado final:</label>
+            <input type="text" name="final" placeholder="   ">
+
+            <button type="submit">A C E P T A R </button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                <strong>Resultado:</strong><br>
+                {{ resultado }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
